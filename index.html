@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Week ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+  }
+
+  .container {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+  }
+
+  h1 {
+    margin-bottom: 5px;
+  }
+
+  .love-name {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  .day {
+    background: rgba(255,255,255,0.2);
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .day:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.35);
+  }
+
+  .message {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    display: none;
+    animation: pop 0.5s ease;
+  }
+
+  .heart {
+    font-size: 50px;
+    animation: beat 1s infinite;
+    margin: 10px 0;
+  }
+
+  @keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .music-note {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" onclick="playMusic()">
+  <h1>💖 Valentine Week 💖</h1>
+  <div class="love-name">Aatish, I love you ❤️</div>
+  <p>Click each day to see your surprise 🥰</p>
+
+  <div class="day" onclick="showMessage(0)">🌹 Rose Day</div>
+  <div class="day" onclick="showMessage(1)">💍 Propose Day</div>
+  <div class="day" onclick="showMessage(2)">🍫 Chocolate Day</div>
+  <div class="day" onclick="showMessage(3)">🧸 Teddy Day</div>
+  <div class="day" onclick="showMessage(4)">🤝 Promise Day</div>
+  <div class="day" onclick="showMessage(5)">🤗 Hug Day</div>
+  <div class="day" onclick="showMessage(6)">❤️ Valentine’s Day</div>
+
+  <div class="heart">💖</div>
+  <div id="message" class="message"></div>
+
+  <div class="music-note">🎶 Tap anywhere to play music</div>
+</div>
+
+<script>
+  const messages = [
+    "🌹 On Rose Day, I give you all my love wrapped in a rose. You make my life beautiful ❤️",
+    "💍 On Propose Day, I choose YOU today and every day. Will you always be mine? 😘",
+    "🍫 Life with you is sweeter than chocolate. Thank you for making me smile every day 💕",
+    "🧸 If I could, I’d give you a teddy hug right now. You’re my comfort place 🤍",
+    "🤝 I promise to stand by you, support you, and love you no matter what 💞",
+    "🤗 This hug is for all the days I miss you. Come hereeee 🤗❤️",
+    "❤️ Happy Valentine’s Day my love. You are my today, my tomorrow, my forever 💖"
+  ];
+
+  function showMessage(index) {
+    const msgDiv = document.getElementById("message");
+    msgDiv.innerHTML = messages[index];
+    msgDiv.style.display = "block";
+  }
+
+  function playMusic() {
+    const music = document.getElementById("bgMusic");
+    music.play();
+  }
+</script>
+
+</body>
+</html>
